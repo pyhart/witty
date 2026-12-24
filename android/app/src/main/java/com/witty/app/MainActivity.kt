@@ -51,9 +51,10 @@ class MainActivity : ComponentActivity() {
 }
 
 private data class Tab(val route: String, val label: String, val icon: ImageVector)
-// Witty is the focused views tool: the Home dashboard (search + view runs + history) and the signed-in profile.
+// Witty reuses the full client: Home dashboard, Accounts and the signed-in profile. Tabs show per access.
 private val tabs = listOf(
     Tab("dashboard", "Home", Icons.Rounded.Home),
+    Tab("accounts", "Accounts", Icons.Rounded.Groups),
     Tab("me", "Mine", Icons.Rounded.Person),
 )
 
@@ -65,7 +66,7 @@ fun Root() {
     val route = entry?.destination?.route ?: "dashboard"
     LaunchedEffect(Unit) { Prefs.sync(); Me.refresh() }
     LaunchedEffect(Unit) { Access.refresh() }
-    val visibleTabs = tabs
+    val visibleTabs = tabs.filter { when (it.route) { "dashboard" -> Access.can("views") || Access.can("likes"); "accounts" -> Access.can("accounts"); else -> true } }
     // A tab the admin switched off is never shown; if you are standing on one, move to the first tab you may use.
     LaunchedEffect(Access.perms, Access.admin) {
         if (tabs.any { it.route == route } && visibleTabs.none { it.route == route }) nav.navigate(visibleTabs.first().route) { popUpTo(0) }

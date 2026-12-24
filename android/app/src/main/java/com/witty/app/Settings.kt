@@ -79,16 +79,18 @@ private val menu = listOf(
     Triple("logs", "Logs", Icons.Rounded.Article),
 )
 
-/** Witty focused menu: only the pages this views backend actually serves. Proxies is surfaced first. */
+/** The menu in four groups; the owner-only entries stay hidden for everyone else. */
 private val menuGroups = listOf(
-    "Runs" to listOf("proxies", "procs", "speed"),
-    "App" to listOf("look", "notify"),
+    "Tools" to listOf("grabber", "follow", "agents", "procs"),
+    "Accounts" to listOf("newacct", "kuku", "gmail", "proxies", "workers"),
+    "App" to listOf("look", "notify", "storylang", "bonus", "speed", "update"),
+    "Access" to listOf("license", "login", "users", "logs"),
 )
 
 @Composable
 fun SettingsScreen(open: (String) -> Unit, me: () -> Unit, back: (() -> Unit)? = null) {
     LaunchedEffect(Unit) { Access.refresh() }
-    val needs = mapOf("grabber" to "grabber", "follow" to "follow", "newacct" to "create", "proxies" to "proxies")
+    val needs = mapOf("grabber" to "grabber", "follow" to "follow", "agents" to "ai", "newacct" to "create", "proxies" to "proxies")
     val ownerOnly = listOf("logs", "workers", "users", "gmail")
     var idx = 0
     Screen("Settings", back) {

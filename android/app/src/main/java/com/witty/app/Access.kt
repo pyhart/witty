@@ -32,12 +32,11 @@ val Features = listOf(
     Feature("views", "Views", "Home page, view runs, search and history", Icons.Rounded.Visibility),
     Feature("likes", "Likes", "Like runs on the home page", Icons.Rounded.ThumbUp),
     Feature("follow", "Follow", "Follow, unfollow and comment workers", Icons.Rounded.PersonAdd),
-    Feature("moments", "Moments", "The feed, posts and profiles", Icons.Rounded.DynamicFeed),
     Feature("chats", "Chats and groups", "Messages, groups and notices", Icons.Rounded.Forum),
-    Feature("grabber", "Grabber", "Gift box grabber", Icons.Rounded.Inventory2),
     Feature("accounts", "Accounts", "The accounts tab", Icons.Rounded.Groups),
     Feature("create", "Create accounts", "Make new accounts", Icons.Rounded.AddCircle),
     Feature("proxies", "Proxies", "Proxy list and tests", Icons.Rounded.VpnLock),
+    Feature("ai", "AI accounts", "AI replies and tasks, and the AI keys", Icons.Rounded.SmartToy),
 )
 
 /** What the signed-in person may open. No list from the server means everything. */
